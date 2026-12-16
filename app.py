@@ -24,3 +24,8 @@ def in_tiep():
 
 if __name__ == "__main__":
     print("Hàng đợi in phòng máy")
+    print(gui_lenh_in("25S1020001", 12))  # True
+    print(gui_lenh_in("25S1020001", 5))   # False (SV đang có lệnh chờ)
+    print(gui_lenh_in("25S1020002", 0))   # False (số trang < 1)
+    print(gui_lenh_in("25S1020002", 25))  # False (> TRANG_TOI_DA)
+    print(gui_lenh_in("25S1020002", 20))  # True
