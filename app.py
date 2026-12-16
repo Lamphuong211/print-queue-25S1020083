@@ -23,7 +23,15 @@ def xem_hang_doi():
 
 
 def in_tiep():
-    pass
+    global giay_con
+    if len(hang_doi) == 0:
+        return -1
+    lenh_dau = hang_doi[0]
+    if giay_con < lenh_dau["so_trang"]:
+        return -1
+    hang_doi.pop(0)
+    giay_con -= lenh_dau["so_trang"]
+    return lenh_dau["so_trang"] * GIA_TRANG
 
 
 if __name__ == "__main__":
@@ -34,3 +42,5 @@ if __name__ == "__main__":
     print(gui_lenh_in("25S1020002", 25))  # False (> TRANG_TOI_DA)
     print(gui_lenh_in("25S1020002", 20))  # True
     print("Tổng số trang chờ in:", xem_hang_doi())  # 32
+    print("Tiền in lệnh 1:", in_tiep())  # 12 * 800 = 9600 (giay_con còn 18)
+    print("Lệnh 2 thiếu giấy:", in_tiep())  # -1 (cần 20 trang > 18)
