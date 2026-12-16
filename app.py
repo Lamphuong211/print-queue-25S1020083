@@ -33,3 +33,4 @@ if __name__ == "__main__":
     print(gui_lenh_in("25S1020002", 0))   # False (số trang < 1)
     print(gui_lenh_in("25S1020002", 25))  # False (> TRANG_TOI_DA)
     print(gui_lenh_in("25S1020002", 20))  # True
+    print("Tổng số trang chờ in:", xem_hang_doi())  # 32
