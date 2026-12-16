@@ -42,3 +42,5 @@ if __name__ == "__main__":
     print(gui_lenh_in("25S1020002", 25))  # False (> TRANG_TOI_DA)
     print(gui_lenh_in("25S1020002", 20))  # True
     print("Tổng số trang chờ in:", xem_hang_doi())  # 32
+    print("Tiền in lệnh 1:", in_tiep())  # 12 * 800 = 9600 (giay_con còn 18)
+    print("Lệnh 2 thiếu giấy:", in_tiep())  # -1 (cần 20 trang > 18)
